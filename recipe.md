@@ -1,28 +1,40 @@
 ## 1. Describe the Problem
 
-_Put or write the user story here. Add any clarifying notes you might have._
+As an admin
+So that I can determine whether a user is old enough
+I want to allow them to enter their date of birth as a string in the format `YYYY-MM-DD`.
+
+As an admin
+So that under-age users can be denied entry
+I want to send a message to any user under the age of 16 saying their access is denied
+And telling them their current age and the required age (16).
+
+As an admin
+So that old enough users can be granted access
+I want to send a message to any user aged 16 or older to say that access has been granted.
+
 
 ## 2. Design the Function Signature
 
-_Include the name of the function, its parameters, return value, and side effects._
-
 ```python
-# EXAMPLE
+# Example
+def check_age(date_of_birth):
+    """Allows user to input their date of birth and check whether they are underage or not
 
-def extract_uppercase(mixed_words):
-    """Extracts uppercase words from a string
+    Parameters:
+        date_of_birth: a string in the format 'YYYY-MM-DD' (e.g. '2007-02-26')
 
-    Parameters: (list all parameters and their types)
-        mixed_words: a string containing words (e.g. "hello WORLD")
+    Returns:
+        - If the date_of_birth is entered in the wrong type or format, raise an exception
+        - If the user is underage it will return access denied, what their current age is and the required age
+        - If the user is of age it will return access has been granted
 
-    Returns: (state the return value and its type)
-        a list of strings, each one a word (e.g. ["WORLD"])
-
-    Side effects: (state any side effects)
-        This function doesn't print anything or have any other side-effects
+    Side effects:
+        stores the date of birth
     """
-    pass # Test-driving means _not_ writing any code here yet.
+    pass
 ```
+
 
 ## 3. Create Examples as Tests
 
@@ -32,49 +44,25 @@ _Make a list of examples of what the function will take and return._
 # EXAMPLE
 
 """
-Given a lower and an uppercase word
-It returns a list with the uppercase word
+Given the date of birth in the wrong type or format
+It raises an exception and returns an error message
 """
-extract_uppercase("hello WORLD") => ["WORLD"]
+age_check("26-02-2007") => ["Wrong format!"]
 
 """
-Given two uppercase words
-It returns a list with both words
+Given a date of birth lower than 16 years old
+It returns access is denied
 """
-extract_uppercase("HELLO WORLD") => ["HELLO", "WORLD"]
+age_check("2012-05-16") => ["Access is denied: you are 14 years old, the required age is 16!"]
 
 """
-Given two lowercase words
-It returns an empty list
+Given a date of birth higher than 16 years old
+It returns access has been granted
 """
-extract_uppercase("hello world") => []
+age_check("2007-02-26") => ["Access has been granted!]
 
 """
-Given a lower and a mixed case word
-It returns an empty list
-"""
-extract_uppercase("hello WoRLD") => []
-
-"""
-Given a lowercase word and an uppercase word with an exclamation mark
-It returns a list with the uppercase word, no exclamation mark
-"""
-extract_uppercase("hello WORLD!") => ["WORLD"]
-
-"""
-Given an empty string
-It returns an empty list
-"""
-extract_uppercase("") => []
-
-"""
-Given a None value
-It throws an error
-"""
-extract_uppercase(None) throws an error
 ```
-
-_Encode each example as a test. You can add to the above list as you go._
 
 ## 4. Implement the Behaviour
 
